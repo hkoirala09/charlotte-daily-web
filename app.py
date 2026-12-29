@@ -95,7 +95,8 @@ def _direct_post(path, caption, token):
         "source_info": {"source": "FILE_UPLOAD", "video_size": size,
                         "chunk_size": size, "total_chunk_count": 1},
     }, timeout=30)
-    init.raise_for_status()
+    if init.status_code != 200:
+        raise RuntimeError(f"TikTok init {init.status_code}: {init.text}")
     d = init.json()["data"]
     with open(path, "rb") as f:
         requests.put(d["upload_url"], data=f.read(), timeout=120, headers={
