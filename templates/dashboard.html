@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Charlotte Daily</title>
+<style>
+ body{font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:40px 20px;line-height:1.6;color:#1a1a2e}
+ .btn{background:#fe2c55;color:#fff;padding:12px 24px;border:0;border-radius:8px;font-weight:bold;font-size:1em;cursor:pointer}
+ select{padding:10px;border-radius:8px;border:1px solid #ccc;font-size:1em}
+ .msg{background:#eef;border-radius:8px;padding:12px;margin:16px 0}
+ .ok{color:#0a7}
+</style>
+</head>
+<body>
+<h1>Dashboard</h1>
+<p class="ok">Connected to TikTok (open_id: {{ open_id[:10] }}…)</p>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
+{% endwith %}
+
+<p>Build today's video for a city and post it to your connected TikTok account.</p>
+
+<form method="post" action="/post">
+  <label>City:
+    <select name="city">
+      <option value="charlotte">Charlotte</option>
+      <option value="austin">Austin</option>
+      <option value="dallas">Dallas</option>
+      <option value="new york">New York</option>
+      <option value="seattle">Seattle</option>
+    </select>
+  </label>
+  <p><button class="btn" type="submit">Build &amp; post today's video</button></p>
+</form>
+
+<p><a href="/">← Home</a></p>
+</body>
+</html>
