@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: charlotte-daily-web
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PEXELS_API_KEY
+        sync: false
+      - key: TICKETMASTER_API_KEY
+        sync: false
+      - key: TIKTOK_REDIRECT
+        value: "https://charlotte-daily-web.onrender.com/callback"
+      - key: FLASK_SECRET
+        generateValue: true
