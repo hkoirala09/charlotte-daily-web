@@ -141,3 +141,12 @@ def _direct_post(path, caption, token):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080, debug=True)
+
+
+@app.route("/tiktoknRWbyuVq0r5h2AO0q78vYLKecXJG6B1A.txt")
+def _tiktok_verify():
+    return (
+        "tiktok-developers-site-verification=nRWbyuVq0r5h2AO0q78vYLKecXJG6B1A",
+        200,
+        {"Content-Type": "text/plain"},
+    )
