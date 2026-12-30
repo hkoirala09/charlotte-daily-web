@@ -172,3 +172,9 @@ def _terms():
 @app.route("/privacy.html")
 def _privacy():
     return _PRIVACY_HTML
+
+
+@app.route("/tiktoklAGfdVZwKIHUkFWHAdIKLZnTqZfHE6OZ.txt")
+def _tiktok_verify_new_domain():
+    return ("tiktok-developers-site-verification=lAGfdVZwKIHUkFWHAdIKLZnTqZfHE6OZ",
+            200, {"Content-Type": "text/plain"})
