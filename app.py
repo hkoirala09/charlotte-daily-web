@@ -113,3 +113,62 @@ def _tiktok_verify():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080, debug=True)
+
+
+_TERMS_HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Terms of Service - Charlotte Daily</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a2e}h1{color:#0E2040}a{color:#0E7882}</style>
+</head><body>
+<h1>Terms of Service</h1>
+<p>Last updated: December 29, 2026</p>
+<p>Charlotte Daily ("the Service") builds short daily local news and events videos and, at the account owner's request, posts them to that owner's own TikTok account.</p>
+<h2>1. Use of the Service</h2>
+<p>You may use the Service only with a TikTok account you own or are authorized to manage. You are responsible for content posted through your account.</p>
+<h2>2. TikTok integration</h2>
+<p>The Service uses TikTok's Login Kit and Content Posting API. It is not affiliated with, endorsed by, or sponsored by TikTok. You authorize the Service to post videos to your connected account and can revoke this access at any time in your TikTok settings.</p>
+<h2>3. Content</h2>
+<p>Videos are assembled from publicly available local news and event sources. You are responsible for reviewing content posted to your account.</p>
+<h2>4. Disclaimer</h2>
+<p>The Service is provided "as is" without warranties of any kind. We are not liable for damages arising from its use.</p>
+<h2>5. Changes</h2>
+<p>We may update these terms. Continued use means you accept the updated terms.</p>
+<h2>6. Contact</h2>
+<p>Questions: hkoirala09@gmail.com</p>
+<p><a href="/">Home</a> &middot; <a href="/privacy">Privacy Policy</a></p>
+</body></html>"""
+
+_PRIVACY_HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Privacy Policy - Charlotte Daily</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a2e}h1{color:#0E2040}a{color:#0E7882}</style>
+</head><body>
+<h1>Privacy Policy</h1>
+<p>Last updated: December 29, 2026</p>
+<p>This policy explains what information Charlotte Daily ("the Service") collects and how it is used.</p>
+<h2>1. Information we collect</h2>
+<p>When you connect your TikTok account, we receive an access token and basic profile information (such as your TikTok open id and display name) via TikTok's Login Kit. We do not collect your TikTok password.</p>
+<h2>2. How we use it</h2>
+<p>We use the access token only to post videos to your own TikTok account at your request, and basic profile information to show which account is connected. We do not sell your information or share it for advertising.</p>
+<h2>3. Storage</h2>
+<p>Access tokens are held only for the active session needed to post on your behalf. You can revoke the Service's access at any time in your TikTok account settings, which immediately ends our ability to post.</p>
+<h2>4. Third parties</h2>
+<p>The Service interacts with TikTok's APIs. Your use of TikTok is governed by TikTok's own privacy policy.</p>
+<h2>5. Data deletion</h2>
+<p>To request deletion of data associated with your use of the Service, email hkoirala09@gmail.com.</p>
+<h2>6. Contact</h2>
+<p>Questions: hkoirala09@gmail.com</p>
+<p><a href="/">Home</a> &middot; <a href="/terms">Terms of Service</a></p>
+</body></html>"""
+
+
+@app.route("/terms")
+@app.route("/terms.html")
+def _terms():
+    return _TERMS_HTML
+
+
+@app.route("/privacy")
+@app.route("/privacy.html")
+def _privacy():
+    return _PRIVACY_HTML
